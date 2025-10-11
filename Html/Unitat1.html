@@ -47,7 +47,8 @@
 			<p>Les dades són representacions d'aspectes del món real. S'usen per fer càlculs, mostrar-les, organitzar-les, entre d'altres amb l'objectiu de prendre decisions o generar noves dades.</p>
 
 			<h4>Com han d'anar dirigides?</h4>
-			<p>Humans: Ha de ser comprensible i fàcil d'interpretar.</p>
+			<h5>Humans</h5>
+			<p>Ha de ser comprensible i fàcil d'interpretar.</p>
 			<p>Per exemple, amb taules:</p>
 			<table border="1" cellpadding="5" cellspacing="2">
 				<thead>
@@ -80,9 +81,10 @@
 				</tbody>
 			</table>
 
-			<p>Màquines: Formats estàndards com JSON, XML o CSV...</p>
+			<h5>Màquines</h5>
+			<p>Han de seguir formats estàndards com JSON, XML o CSV...</p>
 			<p>Per exemple, amb CSV:</p>
-			<p>Alumnes, Ulleres <br> Alumne 1, Sí <br> Alumne 2, No <br> Alumne 3, Sí <br> Alumne 4, No <br> Alumne 5, Sí</p>
+			<p id="Unitat1ExempleCSV">Alumnes, Ulleres <br> Alumne 1, Sí <br> Alumne 2, No <br> Alumne 3, Sí <br> Alumne 4, No <br> Alumne 5, Sí</p>
 
 			<h4>Reutilització de les dades</h4>
 			<p>Les dades es poden utilitzar en múltiples contextos. Per això és important que aquestes s'emmagatzemin de manera ordenada, estructurada i amb metadades (informació que descriu les dades).</p>
@@ -93,6 +95,115 @@
 
 		<section id="Unitat1EmmagatzematgeDades">
 			<h3>1.1.2. L'emmagatzematge de dades</h3>
+
+			<h4>Què és emmagatzemar dades?</h4>
+			<p>És gravar informació en un sistema informàtic en binari (0 i 1). Permetent així la representació, manipulació i recuperació d'informació de manera eficient.</p>
+
+			<h4>Classificació de les dades</h4>
+			<h5>Dades de text</h5>
+			<p>Per aconseguir representar els caràcters digitalment, s'usen taules on s'assigna a cada caràcter un nombre. D'aquesta manera l'ordinador sap que si la lletra "a" és el nombre 3 (en binari:101), ho pot representar, ja que ell entén l'ordre 101.</p>
+			<p>Alguns exemples de les taules més usades són:</p>
+			<table border="1" cellpadding="5" cellspacing="2">
+				<thead>
+					<tr>
+						<th>Característica</th>
+						<th>ASCII</th>
+						<th>Unicode(UTF-8)</th>
+						<th>Unicode(UTF-16)</th>
+						<th>Unicode(UTF-32)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><b>Nombre de caràcters</b></td>
+						<td>128 caràcters</td>
+						<td>Més de 143.000 caràcters</td>
+						<td>Més de 143.000 caràcters</td>
+						<td>Més de 143.000 caràcters</td>
+					</tr>
+					<tr>
+						<td><b>Bits per caràcter</b></td>
+						<td>7 bits</td>
+						<td>8 a 32 bits</td>
+						<td>16 o 32 bits</td>
+						<td>32 bits</td>
+					</tr>
+					<tr>
+						<td><b>Compatibilitat</b></td>
+						<td>Compatible amb l'anglès i caràcters bàsics</td>
+						<td>Retrocompatible amb ASCII</td>
+						<td>Compatible amb tots els caràcters Unicode</td>
+						<td>Compatible amb tots els caràcters Unicode</td>
+					</tr>
+					<tr>
+						<td><b>Idiomes suportats</b></td>
+						<td>Només anglès i símbols bàsics</td>
+						<td>Totes les llengües i símbols, incloent-hi emojis</td>
+						<td>Totes les llengües i símbols, especialment eficient per a idiomes asiàtics</td>
+						<td>Totes les llengües i símbols</td>
+					</tr>
+					<tr>
+						<td><b>Espai d'emmagatzematge</b></td>
+						<td>Molt eficient</td>
+						<td>Eficient per idiomes amb caràcters bàsics (anglès)</td>
+						<td>Eficaç per a caràcters que requereixen més espai, però consumeix més memòria per caràcters simples</td>
+						<td>Menys eficient perquè sempre utilitza 32 bits, inclús per a caràcters simples</td>
+					</tr>
+					<tr>
+						<td><b>Ús</b></td>
+						<td>Aplicacions antigues i sistemes simples</td>
+						<td>Molt utilitzat en aplicacions web, bases de dades, i sistemes moderns</td>
+						<td>Usat en aplicacions que necessiten codificació d'alta densitat (idiomes asiàtics)</td>
+						<td>Utilitzat en aplicacions especials, amb necessitats de precisió o simplicitat en el processament</td>
+					</tr>
+					<tr>
+						<td><b>Avantatges</b></td>
+						<td>Lleuger i simple</td>
+						<td>Retrocompatible amb ASCII, àmpliament adoptat</td>
+						<td>Eficient per a caràcters complexos com els idiomes asiàtics</td>
+						<td>Codificació uniforme, fàcil de processar</td>
+					</tr>
+					<tr>
+						<td><b>Inconvenients</b></td>
+						<td>Només suporta l'anglès i alguns símbols bàsics</td>
+						<td>Pot consumir més espai per a caràcters complexos</td>
+						<td>Més gran consum d'espai per a caràcters simples</td>
+						<td>Alt consum d'espai per a dades senzilles</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<h5>Dades binàries</h5>
+			<p>Aquestes no tenen una estructura definida que pugui ser fàcilment llegida pels humans. Son una seqüència d'uns i zeros que s'usen en fitxers com imatges, vídeos, àudio... A més, aquests fitxers també poden incloure metadades (informació adicional). Per poder interpretar-los es necessita usar un programa especialitzat.</p>
+
+			<h5>Metadades</h5>
+			<p>Són informació adicional que descriu o proporciona context sobre les dades principals. Poden incloure informació com el tipus de fitxer, la data de creació, l'autor, les etiquetes de classificació, o fins i tot detalls tècnics sobre com s'ha creat o editat el fitxer. Són útils per organitzar, cercar i interpretar la informació emmagatzemada. Algunes característiques de les metadades són:</p>
+
+			<ol>
+				<li>Optimitzen de manera important el temps que es tarda en saber de quin tipus d'arxiu es tracta. Això és degut a que si s'especifica que és una imatge per exemple, ja la pot interpretar com a tal i no haver de llegir tota la imatge.</li>
+
+				<li>Poden causar complicacions en la compartició de dades entre sistemes, provocant pèrdua d'informació o incompatibilitats. Això és degut a que les metadades tenen diferents formats.</li>
+			</ol>
+
+			<h4>Formats de fitxer</h4>
+			<p>Els formats de fitxer defineixen com es representen les dades dins d'un fitxer. Depenent del tipus de dades que es necessiten emmagatzemar els formats son d'una manera o una altre.</p>
+
+			<p>Exemples de formats de fitxer:</p>
+
+			<h5>CSV (Comma-Separated Values)</h5>
+			<ul>
+				<li>Descripció: Utilitza línies de text per representar dades, on cada camp d'informació està serparat per comes. Es pot utilitzar per guardar taules de dades o fulls de càlcul, etc.</li>
+				<li>Avantatges: Generalment és fàcil de generar i llegir, a més, no requereix eines especialitzaddes i és altament compatible.</li>
+				<li>Inconvenients: És molt limitat per gestionar dades complexes i no inclou metadades.</li>
+			</ul>
+			<p><a href="#Unitat1ExempleCSV">Exemple de CSV</a></p>
+
+			<h5>Fitxers de marques (XML, HTML...)</h5>
+			<ul>
+				<li>Descripció: Combinen elements de fitxer de text i binaris. La seva estructura és d'etiquetes o marques, que defineixen les dades i la seva estructura.</li>
+				<li>Avantatges: Permeten incorporar metadades juntament amb les dades principals. A més són auto-descriptius (contenen informació sobre el tipus i l'estructura de les dades).</li>
+				<li>Invonvenients: Són més grans i menys eficients a causa de la quantitat d'informació adicional que inclouen. A més, s'han de processar amb eines més avançades.</li>
+			</ul>
 		</section>
 
 		<section id="Unitat1IntroduccioLMG">
