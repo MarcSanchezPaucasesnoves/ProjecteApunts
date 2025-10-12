@@ -196,7 +196,6 @@
 				<li>Avantatges: Generalment és fàcil de generar i llegir, a més, no requereix eines especialitzaddes i és altament compatible.</li>
 				<li>Inconvenients: És molt limitat per gestionar dades complexes i no inclou metadades.</li>
 			</ul>
-			<p><a href="#Unitat1ExempleCSV">Exemple de CSV</a></p>
 
 			<h5>Fitxers de marques (XML, HTML...)</h5>
 			<ul>
@@ -208,10 +207,98 @@
 
 		<section id="Unitat1IntroduccioLMG">
 			<h3>1.1.3. Introducció als llenguatges de marques</h3>
+			<p>Els llenguatges de marques són sistemes de codificació que permeten estructurar i presentar informació de manera que sigui comprensible tant per a humans com per a màquines.</p>
 		</section>
 
 		<section id="Unitat1ClassificacioLMG">
 			<h3>1.1.4. Classificació dels llenguatges de marques</h3>
+
+			<h4>Tipus de llenguatges de marques</h4>
+
+			<h5>Llenguatges procedimentals i de presentació</h5>
+			<p>Defineixen la manera en que es mostraran les dades, definint la seva estrucutra i format visual. Un exemple d'això podria ser HTML (per estructurar) i CSS (per definir la part visual).</p>
+			<h6>HTML (HyperText Markup Language)</h6>
+			<p>Llenguatge de marques usat principalment per estructurar pàgines web. Té una estructura jeràrquica basada en etiquetes que s'ha de seguir estrictament per tal que el navegador ho pugui interpretar. Si es forma malamanet és possible que el navegador ho aconsegueixi arreglar, però pot fallar i no tothom empra el mateix navegador.</p>
+			<p>Regles sintàctiques:</p>
+			<ol>
+				<li>Cada etiqueta d'obertura (&lt;h1&gt;) ha de tenir la seva corresponent etiqueta de tancament (&lt;/h1&gt;).</li>
+				<li>L'estructura ha de seguir un ordre correcte: dins del body no poden haver-hi elements de capçalera com (&lt;head&gt;).</li>
+			</ol>
+			<p>Exemple d'estructura HTML:</p>
+			<img src="../Pictures/ProjecteApuntsUnitat1ExempleHtml.png" alt="Exemple estructura HTML" />
+
+			<h5>Llenguatges descriptius</h5>
+			<p>Descriuen l'estructura de les dades sense indicar com s'han de mostar. Exemples d'aquests llenguatges són XML (emprat abans) o JSON (versió moderna d'XML).</p>
+			<h6>CSV (Comma-separated values)</h6>
+			<p>Format molt senzill usat per emmagatzemar dades tabulars. No utilitza etiquetes, sinó que usa comes o altres delimitadors per separar les dades.</p>
+			<p>Regles sintàctiques:</p>
+			<ol>
+				<li>Cada línia representa un registre de dades.</li>
+				<li>Els camps estan separats per comes (o un altre delimitador especificat).</li>
+				<li>És important mantenir la mateixa estructura per a cada fila.</li>
+			</ol>
+			<p>Exemple d'estructura CSV:</p>
+			<img src="../Pictures/ProjecteApuntsUnitat1ExempleCsv.png" alt="Exemple estructura CSV" />
+			<h6>XML (eXtensible Markup Lnaguage)</h6>
+			<p>Llenguatge de marques dissenyat per emmagatzemar i transportar dades. Segueix una estructura jeràrquica amb etiquetes d'obertura i tancament. És important seguir l'estructura de manera estricta per no provocar errors.</p>
+			<p>Regles sintàctiques:</p>
+			<ol>
+				<li>Les etiquetes han d'estar correctament tancades.</li>
+				<li>Els elements han d'estar correctament imbricats (no pots tancar un element abans que l'anterior estigui completament tancat).</li>
+				<li>XML és case-sensitive, és a dir, &lt;titol&gt; i &lt;Titol&gt; són etiquetes diferents.</li>
+			</ol>
+			<p>Exemple d'estructura XML:</p>
+			<img src="../Pictures/ProjecteApuntsUnitat1ExempleXml.png" alt="Exemple estructura XML" />
+			<h6>JSON (JavaScript Object Notation)</h6>
+			<p>Format lleuger per emmagatzemar i intercanviar dades, principalment emprat en aplicacions web.</p>
+			<p>Regles sintàctiques:</p>
+			<ol>
+				<li>Les claus i les cadenes de text han d'estar entre cometes dobles ("").</li>
+				<li>Els elements han d'estar separats per comes.</li>
+				<li>Els objectes es defineixen amb claudàtors {}, i les llistes amb claudàtors quadrats [].</li>
+			</ol>
+			<p>Exemple d'estructura JSON</p>
+			<img src="../Pictures/ProjecteApuntsUnitat1ExempleJson.png" alt="Exemple estructura JSON" />
+			<p>A més, no té conflictes de noms:</p>
+			<img src="../Pictures/ProjecteApuntsUnitat1ConflictesNomsJson.png" alt="Exemple no conflictes de noms JSON" />
+
+			<h5>Llenguatges procedimentals i de presentació VS Llenguatges descriptius</h5>
+			<table border="1" cellpadding="5" cellspacing="2">
+				<thead>
+					<tr>
+						<th>Característica</th>
+						<th>XML/JSON</th>
+						<th>HTML</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><b>Propòsit principal</b></td>
+						<td>Emmagatzemar i transportar dades de manera estructurada</td>
+						<td>Presentar dades en un navegador web</td>
+					</tr>
+					<tr>
+						<td><b>Etiquetes</b></td>
+						<td>Definides per l'usuari (personalitzades)</td>
+						<td>Predefinides per a elements web (títols, paràgrafs, imatges, etc.)</td>
+					</tr>
+					<tr>
+						<td><b>Flexibilitat</b></td>
+						<td>Molt flexible, adaptable a qualsevol tipus de dades</td>
+						<td>Menys flexible, enfocat en l'estructura bàsica d'una pàgina web</td>
+					</tr>
+					<tr>
+						<td><b>Reutilització de dades</b></td>
+						<td>Excel·lent, les dades poden ser utilitzades en múltiples aplicacions</td>
+						<td>Limitada, les dades estan més lligades a la seva presentació</td>
+					</tr>
+					<tr>
+						<td><b>Interpretació per màquines</b></td>
+						<td>Fàcil d'analitzar per ordinadors, ideal per al processament de dades</td>
+						<td>Més difícil d'analitzar per màquines, enfocat en la visualització humana</td>
+					</tr>
+				</tbody>
+			</table>
 		</section>
 
 	</section>
