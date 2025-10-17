@@ -1,0 +1,27 @@
+@font-face {
+	font-family: "TommySoftBold";
+	src: url('../Fonts/MadeTommySoft/MADE Tommy Soft Bold PERSONAL USE.otf');
+	font-weight: normal;
+}
+@font-face {
+	font-family: "TommySoftRegular";
+	src: url('../Fonts/MadeTommySoft/MADE Tommy Soft Regular PERSONAL USE.otf');
+	font-weight: normal;
+}
+@font-face {
+	font-family: "TommySoftLight";
+	src: url('../Fonts/MadeTommySoft/MADE Tommy Soft Light PERSONAL USE.otf');
+}
+
+h1 {
+	font-family: "TommySoftBold";
+}
+h2 {
+	font-family: "TommySoftRegular";
+}
+p {
+	font-family: "TommySoftLight";
+}
+a {
+	font-family: "TommySoftLight";
+}
